@@ -1,0 +1,29 @@
+enum ApplicationStatus {
+    case applied
+    case interview
+    case selected
+    case rejected
+}
+struct JobApplication {
+    var companyName: String
+    var jobRole: String
+    var status: ApplicationStatus
+}
+
+let job = JobApplication(
+    companyName: "Wipro",
+    jobRole: "iOS Developer",
+    status: .interview
+)
+print("Company: \(job.companyName)")
+print("Role: \(job.jobRole)")
+switch job.status {
+case .applied:
+    print("Status: Applied")
+case .interview:
+    print("Status: Interview Scheduled")
+case .selected:
+    print("Status: Selected")
+case .rejected:
+    print("Status: Rejected")
+}
